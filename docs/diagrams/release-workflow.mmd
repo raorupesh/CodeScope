@@ -1,0 +1,24 @@
+flowchart TD
+    S(["Release candidate:<br/>main is green"]) --> F["Feature freeze:<br/>only fixes merge"]
+    F --> V["Bump version in CMakeLists.txt<br/>project(codescope VERSION x.y.z)"]
+    V --> C["Move CHANGELOG [Unreleased]<br/>to [x.y.z] with the date"]
+    C --> D["Update SRS / RTM status,<br/>README benchmarks, release notes"]
+    D --> PR["Release pull request"]
+    PR --> CI{"CI green on every<br/>job + CodeQL?"}
+    CI -- "no" --> X["Fix on a branch"] --> PR
+    CI -- "yes" --> CK{"Release checklist<br/>complete?"}
+    CK -- "no" --> X
+    CK -- "yes" --> M["Squash-merge"]
+    M --> T["Tag vx.y.z on the merge commit<br/>(annotated)"]
+    T --> G["GitHub Release:<br/>notes from CHANGELOG"]
+    G --> I["Build and smoke-test<br/>the Docker image from the tag"]
+    I --> A(["Announce; open the<br/>[Unreleased] section"])
+
+    H(["Security or<br/>critical bug"]) -.-> HF["Hotfix branch from main<br/>→ PATCH version"] -.-> PR
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef good fill:#e9f6ec,stroke:#1a7f37,color:#0f3d1d
+    classDef bad fill:#fdecea,stroke:#c2412e,color:#5c1a10
+    class T,G key
+    class A good
+    class X,H bad

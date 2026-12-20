@@ -1,0 +1,34 @@
+flowchart TB
+    HttpServer["<b>HttpServer</b><br/><i>REST API + static UI</i>"]
+    Main["<b>main / CLI</b><br/><i>argument parsing, output</i>"]
+    SearchService["<b>SearchService</b><br/><i>facade: snapshots, re-index, persistence</i>"]
+    QueryEngine["<b>QueryEngine</b><br/><i>candidates → verify → filter</i>"]
+    IngestPipeline["<b>IngestPipeline</b><br/><i>walk → detect changes → tokenize</i>"]
+    Snapshot["<b>IndexSnapshot</b> (immutable)<br/>TrigramIndex · DocStore · SymbolTable · IngestStats"]
+    Tokenizer["<b>Tokenizer</b><br/><i>trigrams()</i>"]
+    Symbols["<b>extract_symbols</b><br/><i>C/C++ definition heuristic</i>"]
+    Serializer["<b>IndexSerializer</b><br/><i>index.bin v2</i>"]
+    FileSource["<b>IFileSource</b><br/>FilesystemSource · test fakes"]
+    PathUtils["<b>path_utils</b><br/><i>normalize, to_utf8, language_of</i>"]
+
+    Main --> SearchService
+    Main --> HttpServer
+    HttpServer --> SearchService
+    SearchService --> QueryEngine
+    SearchService --> IngestPipeline
+    SearchService --> Serializer
+    SearchService --> Snapshot
+    QueryEngine --> Snapshot
+    IngestPipeline --> Snapshot
+    IngestPipeline --> FileSource
+    IngestPipeline --> Tokenizer
+    IngestPipeline --> Symbols
+    Serializer --> Snapshot
+    HttpServer --> PathUtils
+    SearchService --> PathUtils
+    FileSource --> PathUtils
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef accent fill:#fff1dc,stroke:#c7840a,color:#2a0a24,stroke-width:2px
+    class SearchService key
+    class Snapshot accent

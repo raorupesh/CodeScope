@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph Why["Why and what"]
+        direction LR
+        BR["<b>1 · Business need</b><br/>BR-07 Safe by default"] --> FR["<b>2 · Requirement</b><br/>FR-SEC-02 Reject requests<br/>whose Host isn't allowed"]
+        FR --> DS["<b>3 · Design</b><br/>ADR-0009 loopback default<br/>and Host allow-list<br/>Threat T-01 DNS rebinding"]
+        DS --> CODE["<b>4 · Code</b><br/>HttpServer pre-routing<br/>handler, src/http_server.cpp"]
+    end
+    subgraph Proof["Proof and delivery"]
+        direction LR
+        UT["<b>5 · Test</b><br/>HttpApiTest.<br/>ForeignHostHeaderIsRejected"] --> CI["<b>6 · CI</b><br/>docker job asserts<br/>Host: evil.example → 403"]
+        CI --> PR["<b>7 · Delivered</b><br/>PR #3, merged<br/>2026-11-14"]
+        PR --> OPS["<b>8 · Operated</b><br/>--allow-host in the<br/>deployment guide"]
+    end
+    Why --> Proof
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef good fill:#e9f6ec,stroke:#1a7f37,color:#0f3d1d
+    class BR key
+    class OPS good

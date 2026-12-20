@@ -1,0 +1,38 @@
+flowchart LR
+    Dev(["Developer<br/>(Priya)"])
+    Int(["Integrator<br/>(Marco)"])
+    Op(["Operator<br/>(Dana)"])
+    FS[("Repository<br/>filesystem")]
+
+    subgraph CS["CodeScope 0.1.0"]
+        UC1(["UC-01 Search the codebase"])
+        UC2(["UC-02 Open a result in the file viewer"])
+        UC3(["UC-03 Go to a definition"])
+        UC4(["UC-04 Search and look up from the CLI"])
+        UC5(["UC-05 Query through the REST API"])
+        UC6(["UC-06 Refresh the index"])
+        UC7(["UC-07 Start the server"])
+        UC8(["UC-08 Deploy for a team with Docker"])
+        UC9(["UC-09 Check index health"])
+    end
+
+    Dev --- UC1
+    Dev --- UC2
+    Dev --- UC3
+    Dev --- UC6
+    Dev --- UC4
+    Int --- UC5
+    Int --- UC4
+    Op --- UC7
+    Op --- UC8
+    Op --- UC9
+    UC2 -. "extends" .-> UC1
+    UC3 -. "extends" .-> UC2
+    UC8 -. "includes" .-> UC7
+    UC7 -. "includes" .-> UC6
+    UC6 --- FS
+
+    classDef actor fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef store fill:#eef4fa,stroke:#5b7a99,color:#1f2328
+    class Dev,Int,Op actor
+    class FS store

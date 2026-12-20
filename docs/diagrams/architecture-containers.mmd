@@ -1,0 +1,38 @@
+flowchart LR
+    subgraph Browser["User's browser"]
+        UI["<b>Web UI</b><br/>index.html + file.html<br/>plain JS, strict CSP"]
+    end
+    Term(["Terminal"])
+    Script(["Script / CI / editor"])
+
+    subgraph Proc["codescope process  (one C++20 binary)"]
+        CLI["<b>CLI front end</b><br/>main.cpp<br/>search · def · index · serve"]
+        HTTP["<b>HTTP layer</b><br/>HttpServer (cpp-httplib)<br/>security filter · routing · JSON"]
+        SVC["<b>Search service</b><br/>SearchService<br/>snapshot owner · re-index worker"]
+        CORE["<b>Search core</b><br/>QueryEngine · IngestPipeline<br/>TrigramIndex · DocStore · SymbolTable"]
+        PERS["<b>Persistence</b><br/>IndexSerializer<br/>format v2"]
+        SRC["<b>File access</b><br/>IFileSource<br/>FilesystemSource"]
+    end
+
+    Repo[("Repository<br/>read-only")]
+    Idx[("index.bin")]
+
+    UI -- "fetch JSON" --> HTTP
+    HTTP -- "static files" --> UI
+    Script -- "REST / JSON" --> HTTP
+    Term --> CLI
+    CLI --> SVC
+    CLI -- "serve" --> HTTP
+    HTTP --> SVC
+    SVC --> CORE
+    SVC --> PERS
+    CORE --> SRC
+    SRC --> Repo
+    PERS --> Idx
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef store fill:#eef4fa,stroke:#5b7a99,color:#1f2328
+    classDef actor fill:#f6eef5,stroke:#8f588a,color:#2a0a24
+    class SVC key
+    class Repo,Idx store
+    class Term,Script actor

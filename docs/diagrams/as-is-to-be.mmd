@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph AsIs["As-is: every query rescans the tree"]
+        direction TB
+        A1["Developer has a question<br/>(where is X defined / used?)"] --> A2["Run grep / IDE search"]
+        A2 --> A3["Tool reads every file<br/>O(repository size) per query<br/>~309 ms on 14 MB"]
+        A3 --> A4["Scan flat text output by hand"]
+        A4 --> A5["Open the file in an editor,<br/>find the line again"]
+    end
+    subgraph ToBe["To-be: index once, query in milliseconds"]
+        direction TB
+        B0["CodeScope indexes the repository<br/>once, then incrementally"] -.-> B2
+        B1["Developer has a question"] --> B2["Type in the web UI, CLI or API"]
+        B2 --> B3["Trigram index narrows to<br/>candidate files<br/>~2.4 ms median"]
+        B3 --> B4["Results grouped by file,<br/>highlighted, with context"]
+        B4 --> B5["Click to open at the line,<br/>double-click to go to definition"]
+    end
+    AsIs ~~~ ToBe
+
+    classDef bad fill:#fdecea,stroke:#c2412e,color:#5c1a10
+    classDef good fill:#e9f6ec,stroke:#1a7f37,color:#0f3d1d
+    class A3,A5 bad
+    class B3,B5 good

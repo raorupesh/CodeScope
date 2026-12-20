@@ -1,0 +1,32 @@
+/* Shared styles for the poster diagrams in docs/diagrams/*.html.
+   Rendered to PNG by tools/render_docs_images.mjs. Colours follow web/style.css. */
+:root {
+  --plum: #2a0a24;
+  --cream: #fbe9d7;
+  --amber: #f8b04b;
+  --deep-amber: #c7840a;
+  --coral: #f2654c;
+  --mauve: #8f588a;
+  --text: #1f2328;
+  --muted: #656d76;
+  --line: #e5dbe3;
+  --surface: #fbf8fb;
+  --blue: #0969da;
+  --green: #1a7f37;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --mono: Consolas, ui-monospace, SFMono-Regular, Menlo, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+body { font-family: var(--sans); color: var(--text); }
+.poster { padding: 36px 44px 40px; background: linear-gradient(180deg, #fbf8fb 0%, #ffffff 60%); min-height: 100vh; }
+.title { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 3px solid var(--coral); padding-bottom: 16px; }
+.title h1 { margin: 6px 0 0; font-size: 30px; line-height: 1.15; color: var(--plum); font-weight: 700; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--deep-amber); font-weight: 700; }
+.legend { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.chip { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-left: 10px; vertical-align: -2px; }
+.chip.plum { background: var(--plum); }
+.chip.gate { background: #fff7e8; border: 1px solid #f1d29a; }
+.chip.mono { background: #f6eef5; border: 1px solid var(--mauve); }
+.chip.amber { background: #fdf3e6; border: 1px solid var(--deep-amber); }
+.chip.store { background: #eef4fa; border: 1px solid #5b7a99; }

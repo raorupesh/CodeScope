@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph A["Option A · developer workstation (default)"]
+        direction TB
+        A2(["Browser on the<br/>same machine"]) -->|"http://127.0.0.1:8080"| A1["codescope serve ~/src/project"]
+        A1 --> A3[("~/src/project")]
+        A1 --> A4[("./index.bin")]
+    end
+
+    subgraph B["Option B · Docker"]
+        direction TB
+        B4(["Host port<br/>127.0.0.1:8080"]) --> B1["container: codescope<br/>user codescope (UID 10001)<br/>serve /repo --host 0.0.0.0"]
+        B1 --- B2[("/repo<br/>bind mount :ro")]
+        B1 --- B3[("/data volume<br/>index.bin")]
+    end
+
+    subgraph C["Option C · shared team instance"]
+        direction TB
+        C1(["Team browsers"]) -->|"HTTPS + SSO"| C2["Reverse proxy<br/>TLS, authentication"]
+        C2 -->|"HTTP, Host: search.team.internal"| C3["codescope serve<br/>--allow-host search.team.internal"]
+        C3 --- C4[("repository<br/>read-only")]
+    end
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef store fill:#eef4fa,stroke:#5b7a99,color:#1f2328
+    classDef ext fill:#f6f8fa,stroke:#8c959f,color:#57606a,stroke-dasharray:5 4
+    class A1,B1,C3 key
+    class A3,A4,B2,B3,C4 store
+    class C2 ext

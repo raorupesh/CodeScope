@@ -138,7 +138,11 @@ query -> trigrams -> intersect compressed posting lists (shortest first) -> veri
 
 The walk skips directories named `.git`, `.hg`, `.svn`, `node_modules`, `build` and `third_party` without entering them. It also skips files over 1 MB and binary files (a NUL byte in the first 8 KB). On this repository with a build directory present, pruning cut the files the walk looks at from 1,055 to 68.
 
-See [docs/DESIGN.md](docs/DESIGN.md) for the architecture, concurrency model, on-disk format and trade-offs.
+<p align="center">
+  <img src="docs/images/architecture-overview.png" alt="CodeScope architecture overview" width="900">
+</p>
+
+See the [high-level design](docs/design/HLD.md) for every architectural view and [docs/DESIGN.md](docs/DESIGN.md) for the concurrency model, on-disk format and trade-offs.
 
 ## Benchmarks
 
@@ -183,7 +187,9 @@ web/                 search page and file viewer (plain HTML/CSS/JS, icons)
 images/              logo and social preview artwork
 tests/               GoogleTest suites + fixtures/sample_repo
 bench/               benchmark harness, query set, grep baseline script
-docs/                requirements (BRD, SRS, RTM), design (HLD, LLD, diagrams, ADRs), design notes
+docs/                lifecycle docs: planning, requirements, design, process, testing, release, operations
+docs/diagrams/       diagram sources (Mermaid, HTML), rendered to docs/images/
+tools/               render_docs_images.mjs (docs images), make_post_image.py (benchmark image)
 ```
 
 | Component | Responsibility |
@@ -251,10 +257,25 @@ Pull requests that change only docs or images skip the build jobs. Those jobs st
 
 ## Project documentation
 
-The [docs/](docs/README.md) folder records the lifecycle behind the code:
+CodeScope was built through a complete, documented lifecycle. The [docs/](docs/README.md) folder holds every phase, and every requirement traces to its code, tests and pull request.
 
-- **Requirements:** [Business Requirements Document](docs/requirements/BRD.md), [Software Requirements Specification](docs/requirements/SRS.md), [use cases and user stories](docs/requirements/use-cases.md), and a [traceability matrix](docs/requirements/traceability-matrix.md) that links every requirement to its code, tests and pull request
-- **Design:** [high-level](docs/design/HLD.md) and [low-level](docs/design/LLD.md) design, [flowcharts](docs/design/flowcharts.md), [sequence and state diagrams](docs/design/sequence-diagrams.md), a STRIDE [threat model](docs/design/threat-model.md), and [architecture decision records](docs/design/adr/README.md)
+<p align="center">
+  <img src="docs/images/sdlc-lifecycle.png" alt="CodeScope software development lifecycle: plan, requirements, design, build, verify, release, operate" width="900">
+</p>
+
+| Phase | Documents |
+|---|---|
+| **Plan** | [Project charter](docs/planning/project-charter.md) · [project plan](docs/planning/project-plan.md) (WBS, schedule, RACI, roadmap) · [risk register](docs/planning/risk-register.md) · [retrospective](docs/planning/retrospective-0.1.0.md) |
+| **Requirements** | [Business Requirements Document](docs/requirements/BRD.md) · [SRS](docs/requirements/SRS.md) · [use cases and user stories](docs/requirements/use-cases.md) · [traceability matrix](docs/requirements/traceability-matrix.md) |
+| **Design** | [Architecture overview](docs/images/architecture-overview.png) · [HLD](docs/design/HLD.md) · [LLD](docs/design/LLD.md) · [flowcharts](docs/design/flowcharts.md) · [sequence and state diagrams](docs/design/sequence-diagrams.md) · [threat model](docs/design/threat-model.md) · [ADRs](docs/design/adr/README.md) |
+| **Build** | [SDLC process](docs/process/sdlc.md) (gates, Definition of Done, change control) · [CONTRIBUTING](CONTRIBUTING.md) |
+| **Verify** | [Test plan](docs/testing/test-plan.md) · [test cases](docs/testing/test-cases.md) · [test report 0.1.0](docs/testing/test-report-0.1.0.md) |
+| **Release** | [Release process](docs/release/release-process.md) · [release notes 0.1.0](docs/release/release-notes-0.1.0.md) · [CHANGELOG](CHANGELOG.md) · [deployment guide](docs/operations/deployment-guide.md) |
+| **Operate** | [Runbook](docs/operations/runbook.md) · [maintenance plan](docs/maintenance/maintenance-plan.md) · [SECURITY.md](SECURITY.md) |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, workflow and Definition of Done, and the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 

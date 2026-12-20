@@ -1,0 +1,14 @@
+stateDiagram-v2
+    direction LR
+    [*] --> New: found by a test, CI,<br/>CodeQL or a user
+    New --> Triaged: severity + priority set
+    New --> Rejected: not a defect /<br/>duplicate
+    Triaged --> InProgress: branch created
+    InProgress --> InReview: PR with a<br/>regression test
+    InReview --> InProgress: CI red or<br/>review changes
+    InReview --> Verified: CI green on<br/>all toolchains
+    Verified --> Closed: merged to main,<br/>CHANGELOG entry
+    Closed --> Reopened: regression seen
+    Reopened --> InProgress
+    Rejected --> [*]
+    Closed --> [*]

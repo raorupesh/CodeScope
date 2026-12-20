@@ -1,0 +1,26 @@
+flowchart LR
+    Dev(["Feature branch<br/>push"]) --> PR["Pull request<br/>to main"]
+    PR --> Changes{"<b>changes</b> job<br/>which paths<br/>changed?"}
+    Changes -- "src · include · tests · bench<br/>CMakeLists.txt · workflows" --> Linux["<b>Linux matrix</b><br/>gcc · clang<br/>gcc-asan-ubsan · clang-asan-ubsan<br/>-Werror · ctest · CLI smoke"]
+    Changes -- "same paths" --> Win["<b>msvc</b><br/>Windows build<br/>+ ctest"]
+    Changes -- "code, web/,<br/>Dockerfile" --> Docker["<b>docker</b><br/>build image · serve repo<br/>query API · assert 403"]
+    Changes -- "docs / images only" --> Skip["Build steps skipped;<br/>checks still report success"]
+    PR --> CodeQL["<b>CodeQL</b><br/>static analysis<br/>(also weekly)"]
+    Linux --> Gate{"All checks<br/>green?"}
+    Win --> Gate
+    Docker --> Gate
+    Skip --> Gate
+    CodeQL --> Gate
+    Gate -- "no" --> Fix["Fix on the branch,<br/>push again"] --> PR
+    Gate -- "yes + self-review<br/>against DoD" --> Merge["Squash-merge<br/>to main"]
+    Merge --> Post["Push build on main<br/>re-runs the same checks"]
+    Bot(["Dependabot<br/>monthly: actions SHAs,<br/>Docker base (LTS only)"]) --> PR
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef good fill:#e9f6ec,stroke:#1a7f37,color:#0f3d1d
+    classDef bad fill:#fdecea,stroke:#c2412e,color:#5c1a10
+    classDef ext fill:#f6f8fa,stroke:#8c959f,color:#57606a,stroke-dasharray:5 4
+    class Linux,Win,Docker,CodeQL key
+    class Merge,Post good
+    class Fix bad
+    class Skip,Bot ext

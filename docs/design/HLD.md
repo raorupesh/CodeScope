@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | **Document ID** | CS-HLD-001 |
-| **Version** | 1.0 |
+| **Version** | 1.1 |
 | **Status** | Baselined |
 | **Product release** | 0.1.0 |
 | **Owner** | Rupeshwar Rao (Maintainer / Architect) |
-| **Last updated** | 2026-12-19 |
+| **Last updated** | 2026-12-20 |
 | **Inputs** | [BRD](../requirements/BRD.md) · [SRS](../requirements/SRS.md) |
 | **Detailed by** | [LLD](LLD.md) · [Flowcharts](flowcharts.md) · [Sequence & state diagrams](sequence-diagrams.md) · [Threat model](threat-model.md) · [ADRs](adr/README.md) · [Design notes](../DESIGN.md) |
 
@@ -16,6 +16,10 @@
 ## 1. Purpose and scope
 
 This document describes the architecture of CodeScope 0.1.0: the system's context, its runtime building blocks, how they interact, how the system is deployed, and the strategies that meet the non-functional requirements. Algorithms, data layouts and interface contracts are in the [LLD](LLD.md). The engineering trade-offs, with measurements, are in the [design notes](../DESIGN.md).
+
+![Architecture overview](../images/architecture-overview.png)
+
+*The architecture on one page: layers, the immutable snapshot at the center, cross-cutting concerns and the measured results. The sections below give each view in detail; Version 1.1 (2026-12-20) added this overview and the deployment link to the [deployment guide](../operations/deployment-guide.md).*
 
 ## 2. Architectural drivers
 
@@ -199,6 +203,7 @@ flowchart TB
 | State | The `/data` volume holds `index.bin`; the container can be replaced freely |
 | Base image updates | Dependabot is limited to Ubuntu LTS tags (PR #6) |
 | TLS and authentication | Out of scope for the binary; delegated to a reverse proxy ([ADR-0009](adr/0009-loopback-default-and-host-allow-list.md)) |
+| Operating procedures | Install, reverse-proxy configuration and hardening in the [deployment guide](../operations/deployment-guide.md); monitoring and troubleshooting in the [runbook](../operations/runbook.md) |
 
 ## 9. Cross-cutting concerns
 
