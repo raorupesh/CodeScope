@@ -183,7 +183,7 @@ web/                 search page and file viewer (plain HTML/CSS/JS, icons)
 images/              logo and social preview artwork
 tests/               GoogleTest suites + fixtures/sample_repo
 bench/               benchmark harness, query set, grep baseline script
-docs/DESIGN.md       design notes
+docs/                requirements (BRD, SRS, RTM), design (HLD, LLD, diagrams, ADRs), design notes
 ```
 
 | Component | Responsibility |
@@ -248,6 +248,13 @@ Pull requests that change only docs or images skip the build jobs. Those jobs st
 - [ ] Parallel indexing with a measured speedup
 - [ ] Regex search with RE2 and trigram pre-filtering
 - [ ] Several repositories with a `repo:` filter
+
+## Project documentation
+
+The [docs/](docs/README.md) folder records the lifecycle behind the code:
+
+- **Requirements:** [Business Requirements Document](docs/requirements/BRD.md), [Software Requirements Specification](docs/requirements/SRS.md), [use cases and user stories](docs/requirements/use-cases.md), and a [traceability matrix](docs/requirements/traceability-matrix.md) that links every requirement to its code, tests and pull request
+- **Design:** [high-level](docs/design/HLD.md) and [low-level](docs/design/LLD.md) design, [flowcharts](docs/design/flowcharts.md), [sequence and state diagrams](docs/design/sequence-diagrams.md), a STRIDE [threat model](docs/design/threat-model.md), and [architecture decision records](docs/design/adr/README.md)
 
 ## Security
 
