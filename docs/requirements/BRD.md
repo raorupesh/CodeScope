@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | **Document ID** | CS-BRD-001 |
-| **Version** | 1.0 |
+| **Version** | 1.1 |
 | **Status** | Baselined |
 | **Product release** | 0.1.0 |
 | **Owner** | Rupeshwar Rao (Maintainer / Product Owner) |
-| **Last updated** | 2026-12-19 |
+| **Last updated** | 2026-12-20 |
 | **Related documents** | [SRS](SRS.md) · [Use cases & user stories](use-cases.md) · [Traceability matrix](traceability-matrix.md) · [High-level design](../design/HLD.md) |
 
 ### Revision history
@@ -15,6 +15,7 @@
 | Version | Date | Author | Change |
 |---|---|---|---|
 | 1.0 | 2026-12-19 | R. Rao | First baseline: records the business requirements behind release 0.1.0 (PRs #1–#6) and the measured results against each objective |
+| 1.1 | 2026-12-20 | R. Rao | Added §1.1 Solution at a glance (business context, architecture and product screenshots) and the use-case overview image; risks now tracked in the [risk register](../planning/risk-register.md). No requirement changed. |
 
 ---
 
@@ -25,6 +26,22 @@ Developers spend a large share of their time reading code rather than writing it
 **CodeScope** is an open-source, self-hosted code search server. It indexes a source tree once with a trigram inverted index, then answers literal substring queries in milliseconds through a web UI, a JSON REST API and a command-line tool. It also provides go to definition for C and C++. It runs as a single native binary, on the developer's own machine or a team server, so source code never leaves infrastructure the user controls.
 
 This document states the business need, the objectives and how they are measured, the scope, and the business requirements that the [Software Requirements Specification](SRS.md) refines into testable functional and non-functional requirements.
+
+### 1.1 Solution at a glance
+
+**Business context.** CodeScope runs entirely on infrastructure the user controls. People reach it from a browser, scripts or a terminal; a team instance sits behind the team's own authenticating proxy; nothing is sent to a third party.
+
+![Business context](../images/business-context.png)
+
+**The product.** Search runs as you type, results are grouped by file, and the definitions panel shows where an identifier is defined. A click opens the file viewer at the matching line. These screens were captured from the 0.1.0 build during the [release test cycle](../testing/test-report-0.1.0.md#33-web-ui-tests).
+
+| Search with the definitions panel | File viewer at the target line |
+|---|---|
+| ![Search results](../images/ui-search.png) | ![File viewer](../images/ui-file-viewer.png) |
+
+**How it works.** One native process indexes the repository once, then answers every query from an immutable in-memory snapshot; details are in the [HLD](../design/HLD.md).
+
+![Architecture overview](../images/architecture-overview.png)
 
 ## 2. Background and problem statement
 
@@ -79,6 +96,8 @@ Each target is the acceptance threshold for the release. The *measured* column r
 | OBJ-8 | Sustainable quality | Automated tests passing on every supported toolchain, per change | 100 % on gcc, clang, MSVC, ASan/UBSan | 101/101 tests in CI on all 5 configurations | Met |
 
 ## 4. Stakeholders
+
+![Use case overview](../images/use-case-overview.png)
 
 | Stakeholder | Role / interest | Involvement |
 |---|---|---|
@@ -170,6 +189,8 @@ Priority uses MoSCoW: **M**ust, **S**hould, **C**ould, **W**on't (this release).
 - D-04: GitHub Actions and Dependabot: CI and dependency updates
 
 ## 9. Business risks
+
+These risks are carried in the project [risk register](../planning/risk-register.md) as RK-01 to RK-05, where they are reviewed each release alongside project and process risks.
 
 | ID | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|

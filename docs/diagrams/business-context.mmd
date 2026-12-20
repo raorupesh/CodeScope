@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph Users["Who it serves"]
+        direction TB
+        P(["<b>Priya</b> · C++ engineer<br/>web UI, file viewer,<br/>go to definition"])
+        M(["<b>Marco</b> · tooling engineer<br/>REST API and CLI<br/>in scripts and CI"])
+        D(["<b>Dana</b> · team lead<br/>one shared instance<br/>in Docker"])
+    end
+
+    subgraph Own["Infrastructure the user controls  (BR-04)"]
+        direction TB
+        CS["<b>CodeScope</b><br/>one native binary<br/>web UI · REST API · CLI"]
+        R[("Source repository<br/>read-only")]
+        I[("index.bin<br/>saved index")]
+        PX["Reverse proxy<br/>TLS + login<br/>(team setups)"]
+    end
+
+    X["Third-party or<br/>SaaS services"]
+
+    P -- "search, browse,<br/>jump to definitions" --> CS
+    M -- "HTTP / JSON,<br/>exit codes" --> CS
+    D -- "HTTPS + SSO" --> PX --> CS
+    CS -- "walk + read" --> R
+    CS -- "atomic save,<br/>validated load" --> I
+    CS -. "no outbound calls,<br/>code never leaves" .-x X
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef store fill:#eef4fa,stroke:#5b7a99,color:#1f2328
+    classDef ext fill:#f6f8fa,stroke:#8c959f,color:#57606a,stroke-dasharray:5 4
+    class CS key
+    class R,I store
+    class X,PX ext

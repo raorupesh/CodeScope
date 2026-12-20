@@ -1,0 +1,30 @@
+%% render-width: 1400
+gitGraph
+    commit id: "Initial commit"
+    branch core-implementation
+    commit id: "M1–M6"
+    commit id: "binary fix"
+    checkout main
+    merge core-implementation id: "#1 · Nov 13"
+    branch branding
+    commit id: "logo, CI filter"
+    checkout main
+    merge branding id: "#2 · Nov 13"
+    branch features-and-hardening
+    commit id: "defs, varint, security"
+    checkout main
+    merge features-and-hardening id: "#3 · Nov 14"
+    branch dependabot-lts-only
+    commit id: "LTS-only rule"
+    checkout main
+    merge dependabot-lts-only id: "#6 · Nov 15"
+    branch dependabot-checkout
+    commit id: "checkout 7.0.1"
+    checkout main
+    merge dependabot-checkout id: "#5 · Nov 15"
+    branch sdlc-documentation
+    commit id: "requirements, design"
+    checkout main
+    merge sdlc-documentation id: "#8 · Dec 20"
+    branch sdlc-lifecycle-docs
+    commit id: "plan, test, release, ops"

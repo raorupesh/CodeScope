@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph QP["Query path: read-only, lock-free, many at once"]
+        direction LR
+        q1["GET /api/search"] --> q2["Security filter<br/>Host · Origin · size"] --> q3["Validate<br/>parameters"] --> q4["Copy snapshot pointer<br/>(mutex held ~ns)"] --> q5["QueryEngine<br/>candidates → verify"] --> q6["JSON<br/>response"]
+    end
+    subgraph IP["Index path: one at a time, built off to the side"]
+        direction LR
+        i1["POST /api/reindex<br/>or startup"] --> i2["Copy previous<br/>snapshot"] --> i3["Apply file changes<br/>to the copy"] --> i4["compact +<br/>rebuild symbols"] --> i5["Swap pointer<br/>(publish)"] --> i6["Save index.bin<br/>if changed"]
+    end
+    i5 -. "next query sees<br/>the new snapshot" .-> q4
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    class q4,i5 key

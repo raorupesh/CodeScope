@@ -3,10 +3,11 @@
 | | |
 |---|---|
 | **Document ID** | CS-RTM-001 |
-| **Version** | 1.0 |
+| **Version** | 1.1 |
 | **Status** | Baselined against release 0.1.0 (`main` @ `61fac3f`) |
-| **Last updated** | 2026-12-19 |
-| **Related documents** | [BRD](BRD.md) · [SRS](SRS.md) · [Use cases](use-cases.md) |
+| **Last updated** | 2026-12-20 |
+| **Related documents** | [BRD](BRD.md) · [SRS](SRS.md) · [Use cases](use-cases.md) · [Test cases](../testing/test-cases.md) · [Test report 0.1.0](../testing/test-report-0.1.0.md) |
+| **Changes in 1.1** | 2026-12-20: coverage gaps updated with the scripted web UI cases (TC-UI) and CLI exit-code case (TC-SYS-17) from the 0.1.0 test cycle |
 
 This matrix links each requirement forward to the code that implements it, the automated tests that verify it, and the pull request that delivered it. It also links backward from tests to requirements. Test names are `Suite.Test` from [tests/](../../tests). CI checks refer to jobs in [ci.yml](../../.github/workflows/ci.yml).
 
@@ -149,7 +150,7 @@ flowchart LR
 | NFR-DEP-02 | Inspection | [.github/dependabot.yml](../../.github/dependabot.yml) | #6 |
 | NFR-MAINT-03 | CI | `-DCODESCOPE_WERROR=ON` on gcc and clang | #1 |
 | NFR-MAINT-04 | Inspection | `URL_HASH SHA256=` in [CMakeLists.txt](../../CMakeLists.txt); SHA-pinned actions | #3, #5 |
-| NFR-MAINT-05 | Inspection | [docs/design/adr/](../design/adr/README.md) | this PR |
+| NFR-MAINT-05 | Inspection | [docs/design/adr/](../design/adr/README.md) | #8 |
 | NFR-SEC-04 | Inspection + CI | [Dockerfile](../../Dockerfile) `USER codescope` (UID 10001); CI mounts the repository `:ro` | #1 |
 | NFR-SEC-05 | Inspection | [SECURITY.md](../../SECURITY.md) | #3 |
 
@@ -181,8 +182,8 @@ Every one of the 101 automated tests traces to at least one requirement.
 | **Total** | **96** | **59** | **13** | **24** |
 
 **Gaps and follow-ups**
-- The web UI (FR-UI-\*) is verified by manual demonstration only. A browser test suite (Playwright) is a candidate improvement.
-- CLI exit codes (FR-CLI-01/05) are exercised by the CI smoke step but not asserted. A CLI test that checks exit codes 0, 1 and 2 is a candidate improvement.
+- The web UI (FR-UI-\*) has no automated tests in CI. Since 2026-12-20 it is verified each release by 15 scripted cases, TC-UI-01 to TC-UI-15 ([test cases](../testing/test-cases.md#3-web-ui-test-cases-tc-ui)), all passing for 0.1.0. A browser test suite in CI is a candidate improvement.
+- CLI exit codes (FR-CLI-01/05) are exercised by the CI smoke step but not asserted in CI. They are asserted each release by TC-SYS-17. A CLI test in CI that checks exit codes 0, 1 and 2 is a candidate improvement.
 - FR-DEF-05 (definition ordering) has no dedicated unit test.
 - FR-IDX-01's "symlinks are not followed during the walk" is verified by inspection; only the read-time check (FR-SEC-06) has a test. A listing test with a symlinked directory is a candidate improvement.
 - NFR-PERF figures come from one Windows laptop. Linux and large-repository runs are listed under "Still to measure" in the README.

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="render-size" content="1600x790">
+<title>CodeScope SDLC</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  .phases { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; margin-top: 34px; position: relative; }
+  .phase { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0 0 14px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .phase .head { padding: 14px 16px 12px; color: var(--cream); background: var(--plum); }
+  .phase:nth-child(odd) .head { background: #3d1236; }
+  .phase .num { font: 600 13px/1 var(--mono); color: var(--amber); letter-spacing: .06em; }
+  .phase .name { font-size: 21px; font-weight: 700; margin-top: 6px; }
+  .phase .sub { font-size: 13px; color: #e6c9b5; margin-top: 3px; }
+  .phase h4 { margin: 14px 16px 6px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .phase ul { margin: 0 16px; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; }
+  .phase li { padding-left: 12px; position: relative; }
+  .phase li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--deep-amber); }
+  .phase .files li { font: 13px/1.6 var(--mono); color: #4a2a44; }
+  .phase .files li::before { background: var(--mauve); }
+  .gate { margin: auto 12px 0; padding: 9px 10px; border-radius: 9px; background: #fff7e8; border: 1px solid #f1d29a; font-size: 13px; line-height: 1.35; }
+  .gate b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--deep-amber); margin-bottom: 2px; }
+  .spacer { height: 12px; }
+  .arrow { position: absolute; top: 40px; right: -14px; width: 14px; height: 14px; z-index: 2; }
+  .arrow::after { content: "▶"; color: var(--coral); font-size: 13px; position: absolute; left: 1px; top: -1px; }
+  .phase:last-child .arrow { display: none; }
+  .loop { margin-top: 22px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .loop .bar { height: 3px; background: linear-gradient(90deg, var(--coral), var(--amber)); border-radius: 2px; }
+  .loop .label { font-size: 15px; color: var(--plum); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; }
+  .loop .label b { color: var(--coral); }
+  .foot { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.45; }
+  .card h5 { margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--mauve); }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="title">
+    <div>
+      <div class="eyebrow">CodeScope · software development lifecycle</div>
+      <h1>Seven phases, one traceable chain from need to running code</h1>
+    </div>
+    <div class="legend"><span class="chip plum"></span>Phase <span class="chip gate"></span>Quality gate <span class="chip mono"></span>Artifact in this repository</div>
+  </header>
+
+  <section class="phases">
+    <div class="phase"><span class="arrow"></span>
+      <div class="head"><div class="num">PHASE 0</div><div class="name">Plan</div><div class="sub">Why, what, when</div></div>
+      <h4>Activities</h4><ul><li>Charter and scope</li><li>WBS and milestones</li><li>Risk identification</li></ul>
+      <h4>Artifacts</h4><ul class="files"><li>project-charter.md</li><li>project-plan.md</li><li>risk-register.md</li></ul>
+      <div class="spacer"></div><div class="gate"><b>Gate</b>Scope, milestones and top risks agreed</div>
+    </div>
+    <div class="phase"><span class="arrow"></span>
+      <div class="head"><div class="num">PHASE 1</div><div class="name">Requirements</div><div class="sub">What it must do</div></div>
+      <h4>Activities</h4><ul><li>Business objectives</li><li>FR / NFR specification</li><li>Use cases, user stories</li></ul>
+      <h4>Artifacts</h4><ul class="files"><li>BRD.md</li><li>SRS.md</li><li>use-cases.md</li><li>traceability-matrix.md</li></ul>
+      <div class="spacer"></div><div class="gate"><b>Gate</b>Requirements baselined with IDs and priorities</div>
+    </div>
+    <div class="phase"><span class="arrow"></span>
+      <div class="head"><div class="num">PHASE 2</div><div class="name">Design</div><div class="sub">How it is built</div></div>
+      <h4>Activities</h4><ul><li>Architecture views</li><li>Component contracts</li><li>Threat modelling</li></ul>
+      <h4>Artifacts</h4><ul class="files"><li>HLD.md · LLD.md</li><li>ADR 0001–0012</li><li>threat-model.md</li><li>flowcharts, sequences</li></ul>
+      <div class="spacer"></div><div class="gate"><b>Gate</b>Every significant decision has an ADR</div>
+    </div>
+    <div class="phase"><span class="arrow"></span>
+      <div class="head"><div class="num">PHASE 3</div><div class="name">Build</div><div class="sub">Implement in small PRs</div></div>
+      <h4>Activities</h4><ul><li>Feature branch per change</li><li>Code + tests together</li><li>Pull request review</li></ul>
+      <h4>Artifacts</h4><ul class="files"><li>src/ · include/ · web/</li><li>CMakeLists.txt</li><li>CONTRIBUTING.md</li></ul>
+      <div class="spacer"></div><div class="gate"><b>Gate</b>Builds with -Werror; Definition of Done met</div>
+    </div>
+    <div class="phase"><span class="arrow"></span>
+      <div class="head"><div class="num">PHASE 4</div><div class="name">Verify</div><div class="sub">Prove it works</div></div>
+      <h4>Activities</h4><ul><li>101 automated tests</li><li>5-config CI + sanitizers</li><li>Docker end-to-end, CodeQL</li></ul>
+      <h4>Artifacts</h4><ul class="files"><li>tests/ · ci.yml</li><li>test-plan.md</li><li>test-report-0.1.0.md</li></ul>
+      <div class="spacer"></div><div class="gate"><b>Gate</b>All checks green; exit criteria met</div>
+    </div>
+    <div class="phase"><span class="arrow"></span>
+      <div class="head"><div class="num">PHASE 5</div><div class="name">Release</div><div class="sub">Ship and deploy</div></div>
+      <h4>Activities</h4><ul><li>Semantic versioning</li><li>Release checklist</li><li>Docker deployment</li></ul>
+      <h4>Artifacts</h4><ul class="files"><li>CHANGELOG.md</li><li>release-process.md</li><li>deployment-guide.md</li><li>Dockerfile</li></ul>
+      <div class="spacer"></div><div class="gate"><b>Gate</b>Release checklist signed off</div>
+    </div>
+    <div class="phase"><span class="arrow"></span>
+      <div class="head"><div class="num">PHASE 6</div><div class="name">Operate</div><div class="sub">Run, maintain, learn</div></div>
+      <h4>Activities</h4><ul><li>Health and stats checks</li><li>Dependency updates</li><li>Triage, retrospective</li></ul>
+      <h4>Artifacts</h4><ul class="files"><li>runbook.md</li><li>maintenance-plan.md</li><li>SECURITY.md</li><li>retrospective-0.1.0.md</li></ul>
+      <div class="spacer"></div><div class="gate"><b>Gate</b>Lessons feed the next iteration's plan</div>
+    </div>
+  </section>
+
+  <div class="loop"><div class="bar"></div><div class="label"><b>↺ Iterate:</b> issues, Dependabot, CodeQL alerts and retrospective actions return to Phase 0 for the next release</div><div class="bar"></div></div>
+
+  <section class="foot">
+    <div class="card"><h5>Model</h5>Iterative and incremental. Each release passes through all seven phases; each pull request is a small, fully verified increment.</div>
+    <div class="card"><h5>Traceability</h5>BR → FR / NFR → design → code → test → CI job → pull request, recorded in the traceability matrix.</div>
+    <div class="card"><h5>Automation</h5>GitHub Actions on every push and PR: gcc, clang, ASan/UBSan ×2, MSVC, Docker end-to-end. CodeQL and Dependabot run on a schedule.</div>
+    <div class="card"><h5>Rule of record</h5>A behavior change updates the SRS and the RTM in the same pull request. If a document disagrees with the tests, the tests win.</div>
+  </section>
+</div>
+</body>
+</html>

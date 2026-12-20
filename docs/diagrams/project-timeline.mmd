@@ -1,0 +1,21 @@
+gantt
+    title CodeScope 0.1.0 delivery (actual dates, from pull request history)
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    tickInterval 1week
+    todayMarker off
+
+    section Build
+    PR #1 Core version, milestones M1 to M6           :done, b1, 2026-11-13, 1d
+    PR #2 Branding, CI skips docs-only changes        :done, b2, 2026-11-13, 1d
+    PR #3 Definitions, compression, hardening         :done, b3, 2026-11-14, 1d
+
+    section Maintain
+    PR #4 and #7 Ubuntu bumps reviewed, closed        :done, m1, 2026-11-14, 2d
+    PR #6 LTS-only Dependabot policy                  :done, m2, 2026-11-15, 1d
+    PR #5 actions/checkout 7.0.1                      :done, m3, 2026-11-15, 1d
+    CodeQL weekly scans                               :done, m4, 2026-12-07, 8d
+
+    section Document
+    PR #8 Requirements and design baseline            :done, d1, 2026-12-19, 2d
+    Planning, test, release, operations docs          :active, d2, 2026-12-20, 1d

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="render-size" content="1600x975">
+<title>CodeScope architecture overview</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 340px; gap: 22px; margin-top: 26px; }
+  .layer { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: stretch; }
+  .layer + .conn { height: 26px; display: grid; grid-template-columns: 150px 1fr; }
+  .conn div:last-child { position: relative; }
+  .conn div:last-child::before { content: ""; position: absolute; left: 50%; top: 2px; bottom: 2px; border-left: 2px dashed #b99bb4; }
+  .conn span { position: absolute; left: calc(50% + 10px); top: 4px; font-size: 12.5px; color: var(--muted); }
+  .tag { border-radius: 12px; background: var(--plum); color: var(--cream); padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; }
+  .tag b { font-size: 17px; }
+  .tag small { color: #e6c9b5; font-size: 12.5px; margin-top: 2px; line-height: 1.3; }
+  .row { display: grid; gap: 12px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 13.5px; line-height: 1.42; }
+  .box h3 { margin: 0 0 3px; font-size: 16px; color: var(--plum); }
+  .box .mono { font: 12.5px/1.5 var(--mono); color: #4a2a44; }
+  .box.key { background: #fdf3e6; border: 1.5px solid var(--deep-amber); }
+  .box.snap { background: #fff; border: 2px solid var(--coral); }
+  .box.store { background: #eef4fa; border: 1px solid #5b7a99; }
+  .box.actor { background: #f6eef5; border: 1px solid var(--mauve); }
+  .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .pill { font: 12px/1 var(--mono); padding: 5px 7px; border-radius: 6px; background: #f6eef5; color: #4a2a44; border: 1px solid #e3d3e0; }
+  .pill.sec { background: #fdecea; border-color: #f3c0b6; color: #7a2516; }
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  .side .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; font-size: 13.5px; line-height: 1.45; }
+  .side h5 { margin: 0 0 6px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mauve); }
+  .side ul { margin: 0; padding-left: 16px; }
+  .metric { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 13.5px; }
+  .metric b { color: var(--plum); font-variant-numeric: tabular-nums; text-align: right; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="title">
+    <div>
+      <div class="eyebrow">CodeScope 0.1.0 · architecture overview</div>
+      <h1>One C++20 process: index once, answer every query from an immutable snapshot</h1>
+    </div>
+    <div class="legend"><span class="chip amber"></span>Core component <span class="chip store"></span>Data store <span class="chip mono"></span>Client</div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div class="layer">
+        <div class="tag"><b>Clients</b><small>three ways in, same capabilities (BR-06)</small></div>
+        <div class="row" style="grid-template-columns: 1.2fr 1fr 1fr">
+          <div class="box actor"><h3>Web browser</h3>Search as you type, file viewer, go to definition<div class="mono">web/index.html · file.html · plain JS</div></div>
+          <div class="box actor"><h3>Scripts, CI, editors</h3>Structured results over HTTP<div class="mono">GET /api/search → JSON</div></div>
+          <div class="box actor"><h3>Terminal</h3>grep-like output, exit codes 0 / 1 / 2<div class="mono">codescope search · def · index</div></div>
+        </div>
+      </div>
+      <div class="conn"><div></div><div><span>HTTP on 127.0.0.1 (default) · or via an authenticating reverse proxy</span></div></div>
+
+      <div class="layer">
+        <div class="tag"><b>Interface</b><small>http_server.cpp · main.cpp</small></div>
+        <div class="row" style="grid-template-columns: 2fr 1fr">
+          <div class="box"><h3>HttpServer <span style="font-weight:400;color:var(--muted);font-size:13px">(cpp-httplib thread pool)</span></h3>
+            Pre-routing security filter, parameter validation, JSON encoding, static UI
+            <div class="pills"><span class="pill sec">Host allow-list</span><span class="pill sec">Origin check on POST</span><span class="pill sec">64 KB body cap</span><span class="pill sec">CSP + nosniff</span></div>
+            <div class="pills"><span class="pill">/api/search</span><span class="pill">/api/definition</span><span class="pill">/api/file</span><span class="pill">/api/stats</span><span class="pill">/api/reindex</span><span class="pill">/health</span></div>
+          </div>
+          <div class="box"><h3>CLI front end</h3>Parses commands and flags, prints results, wires the service to the server<div class="mono">search · def · index · serve</div></div>
+        </div>
+      </div>
+      <div class="conn"><div></div><div><span>search() · definitions() · file() · reindex_async() · stats()</span></div></div>
+
+      <div class="layer">
+        <div class="tag"><b>Application</b><small>search_service.cpp</small></div>
+        <div class="box key"><h3>SearchService: the facade</h3>
+          Owns <span class="mono">shared_ptr&lt;const IndexSnapshot&gt;</span>; readers copy the pointer (mutex held for nanoseconds) and search without locks. Runs one re-index at a time in the background, publishes the new snapshot by pointer swap, then saves <span class="mono">index.bin</span> if anything changed.
+        </div>
+      </div>
+      <div class="conn"><div></div><div><span>build a new snapshot · query the current snapshot</span></div></div>
+
+      <div class="layer">
+        <div class="tag"><b>Search core</b><small>pure C++, no I/O on the query path</small></div>
+        <div class="row" style="grid-template-columns: 1fr 1.25fr 1fr">
+          <div class="box key"><h3>IngestPipeline</h3>walk → change detection (mtime + size) → binary / size filter → tokenize → extract definitions → compact</div>
+          <div class="box snap"><h3>IndexSnapshot <span style="font-weight:400;color:var(--coral);font-size:13px">immutable</span></h3>
+            <div class="mono">TrigramIndex</div>trigram → posting list, delta + varint encoded
+            <div class="mono" style="margin-top:4px">DocStore</div>id → path, mtime, size, shared contents
+            <div class="mono" style="margin-top:4px">SymbolTable</div>name → C/C++ definitions
+          </div>
+          <div class="box key"><h3>QueryEngine</h3>query trigrams → intersect shortest list first → verify candidates (Boyer–Moore–Horspool) → filters → context lines</div>
+        </div>
+      </div>
+      <div class="conn"><div></div><div><span>list() · read() · save() · load()</span></div></div>
+
+      <div class="layer">
+        <div class="tag"><b>Infrastructure</b><small>the only code that touches disk</small></div>
+        <div class="row" style="grid-template-columns: 1fr 1fr 0.8fr">
+          <div class="box"><h3>IFileSource</h3>FilesystemSource: pruned walk, no symlink following, containment re-checked on every read. Tests swap in an in-memory fake.</div>
+          <div class="box"><h3>IndexSerializer</h3>Format v2, little-endian. Save to a temp file + atomic rename; strict validation on load, rebuild on any doubt.</div>
+          <div class="box"><h3>path_utils</h3>Normalize and reject <span class="mono">..</span>, absolute paths and drive letters; UTF-8 paths on Windows.</div>
+        </div>
+      </div>
+      <div class="conn"><div></div><div><span>read-only</span></div></div>
+
+      <div class="layer">
+        <div class="tag"><b>Storage</b><small>no database, no network</small></div>
+        <div class="row" style="grid-template-columns: 1fr 1fr">
+          <div class="box store"><h3>Source repository</h3>Local directory, mounted read-only in Docker. Ignored directories (<span class="mono">.git</span>, <span class="mono">node_modules</span>, <span class="mono">build</span>, …) are never entered.</div>
+          <div class="box store"><h3>index.bin</h3>Saved index for fast restarts; only changed files are re-tokenized after a load. Derived data, safe to delete.</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="card"><h5>Measured at 0.1.0</h5>
+        <div class="metric"><span>Query p50 / p95</span><b>2.41 / 7.76 ms</b><span>vs grep -rFi median</span><b>309 ms</b><span>Index build</span><b>1.2–2.2 s</b><span>Index on disk</span><b>2.46 MB</b><span>Process RSS</span><b>35.5 MB</b></div>
+        <div class="note">nlohmann/json, 1,651 files, 14.4 MB · i5-10210U laptop, MSVC 19.44</div>
+      </div>
+      <div class="card"><h5>Concurrency</h5><ul><li>Many searches in parallel, lock-free on a snapshot</li><li>One re-index at a time, built off to the side</li><li>Old snapshots freed when the last reader drops them</li></ul></div>
+      <div class="card"><h5>Security (threat model)</h5><ul><li>Binds 127.0.0.1 by default</li><li>DNS rebinding blocked by the Host check</li><li>Path traversal and symlink escape refused</li><li>UI writes server text with textContent only</li><li>Runs as non-root in Docker</li></ul></div>
+      <div class="card"><h5>Observability</h5><ul><li><span style="font-family:var(--mono)">/health</span> for liveness</li><li><span style="font-family:var(--mono)">/api/stats</span>: size, counters, re-index state</li><li>Error details logged server-side only</li></ul></div>
+      <div class="card"><h5>Technology</h5>C++20 · CMake ≥ 3.25 · cpp-httplib 0.18.3 · nlohmann/json 3.11.3 · GoogleTest 1.15.2 · vanilla JS · Docker on Ubuntu 24.04 LTS</div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph In["Intake"]
+        direction TB
+        I1(["Bug report<br/>(issue form)"])
+        I2(["Feature request<br/>(issue form)"])
+        I3(["Dependabot PR"])
+        I4(["CodeQL alert"])
+        I5(["Vulnerability report<br/>(private advisory)"])
+    end
+    I1 --> T{"Triage<br/>within 7 days"}
+    I2 --> T
+    T -- "cannot reproduce /<br/>needs info" --> W["Label: needs-info<br/>close after 30 days quiet"]
+    T -- "duplicate / out of scope<br/>(BRD §5.2)" --> CL["Close with<br/>a reason"]
+    T -- "accepted" --> P{"Priority"}
+    P -- "P1 data loss, crash,<br/>security" --> NOW["Fix now:<br/>hotfix PATCH release"]
+    P -- "P2 wrong result,<br/>broken feature" --> NEXT["Next release"]
+    P -- "P3 minor, polish,<br/>feature" --> BL["Backlog / roadmap"]
+    I3 --> DEP{"Policy check:<br/>LTS base image?<br/>CI green?"}
+    DEP -- "yes" --> MERGE["Review + merge"]
+    DEP -- "no" --> CLOSE2["Close, note why<br/>(as in PR #4, #7)"]
+    I4 --> SEC{"Exploitable?"}
+    I5 --> SEC
+    SEC -- "yes" --> NOW
+    SEC -- "no / false positive" --> DISMISS["Dismiss with<br/>a recorded reason"]
+    NEXT --> FLOW["Branch → code + test<br/>→ PR → CI → merge"]
+    NOW --> FLOW
+    BL --> FLOW
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef bad fill:#fdecea,stroke:#c2412e,color:#5c1a10
+    classDef ext fill:#f6f8fa,stroke:#8c959f,color:#57606a,stroke-dasharray:5 4
+    class T,P key
+    class NOW,SEC bad
+    class W,CL,CLOSE2,DISMISS ext

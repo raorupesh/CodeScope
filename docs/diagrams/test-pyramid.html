@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="render-size" content="1600x850">
+<title>CodeScope test strategy</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+  .wrap { display: grid; grid-template-columns: 1fr 470px; gap: 30px; margin-top: 28px; }
+  .pyr { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .lvl { clip-path: polygon(var(--i) 0, calc(100% - var(--i)) 0, 100% 100%, 0 100%); color: #fff; text-align: center; display: flex; flex-direction: column; justify-content: center; padding: 0 18%; }
+  .lvl .n { font-size: 30px; font-weight: 800; line-height: 1; }
+  .lvl .t { font-size: 19px; font-weight: 700; margin-top: 4px; }
+  .lvl .d { font-size: 13.5px; opacity: .92; margin-top: 4px; line-height: 1.35; }
+  .l5 { width: 34%; height: 96px; --i: 34%; background: #6e7781; padding: 22px 0 0; justify-content: flex-start; }
+  .l5 .t { font-size: 15px; }
+  .l5 .d { font-size: 12.5px; }
+  .l4 { width: 52%; height: 122px; --i: 15%; background: var(--mauve); padding: 0 17%; }
+  .l3 { width: 62%; height: 122px; --i: 14.5%; background: var(--coral); }
+  .l2 { width: 80%; height: 132px; --i: 11.2%; background: var(--deep-amber); }
+  .l1 { width: 98%; height: 140px; --i: 9.2%; background: var(--plum); color: var(--cream); }
+  .axis { display: flex; justify-content: space-between; width: 98%; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; font-size: 13.5px; line-height: 1.45; }
+  .card h5 { margin: 0 0 7px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mauve); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 3px 0; border-bottom: 1px solid #f0e8ee; }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--plum); }
+  .mono { font-family: var(--mono); font-size: 12.5px; }
+  .ok { color: var(--green); font-weight: 700; }
+  .matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+  .matrix span { border-radius: 7px; padding: 6px 4px; font: 12px/1.2 var(--mono); text-align: center; background: #e9f6ec; border: 1px solid #a7d8b4; color: #0f3d1d; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="title">
+    <div>
+      <div class="eyebrow">CodeScope 0.1.0 · test strategy</div>
+      <h1>101 automated tests, run on five toolchain configurations for every change</h1>
+    </div>
+    <div class="legend">Counts from <span class="mono">ctest</span> · 2026-12-20</div>
+  </header>
+
+  <div class="wrap">
+    <div>
+      <div class="pyr">
+        <div class="lvl l5"><div class="t">Web UI</div><div class="d">15 scripted cases</div></div>
+        <div class="lvl l4"><div class="t">System / E2E</div><div class="d">Docker job · CLI smoke · 17 system checks against a running server</div></div>
+        <div class="lvl l3"><div class="n">15</div><div class="t">API integration</div><div class="d">Real HTTP server on localhost: routes, validation, Host / Origin checks, headers, error hiding</div></div>
+        <div class="lvl l2"><div class="n">36</div><div class="t">Component</div><div class="d">IngestPipeline · FilesystemSource (real temp dirs) · IndexSerializer round trips and corrupt files · SearchService snapshots</div></div>
+        <div class="lvl l1"><div class="n">50</div><div class="t">Unit</div><div class="d">Tokenizer · PostingList varints · TrigramIndex intersection · QueryEngine · definition extractor · path utilities</div></div>
+        <div class="axis"><span>Base: many fast, isolated tests that pinpoint a fault</span><span>Top: few, slower checks of the assembled product</span></div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="card"><h5>Suites (GoogleTest)</h5>
+        <table>
+          <tr><td>QueryEngineTest</td><td>15</td></tr>
+          <tr><td>HttpApiTest + HttpApiErrors</td><td>15</td></tr>
+          <tr><td>IngestPipeline(Test)</td><td>12</td></tr>
+          <tr><td>TrigramIndex(Test) + PostingList</td><td>11</td></tr>
+          <tr><td>SerializerTest</td><td>10</td></tr>
+          <tr><td>Symbols + SymbolTable</td><td>9</td></tr>
+          <tr><td>Tokenizer · FilesystemSource · SearchService</td><td>7 · 7 · 7</td></tr>
+          <tr><td>path utilities · Smoke</td><td>5 · 3</td></tr>
+        </table>
+      </div>
+      <div class="card"><h5>CI matrix (every push and PR)</h5>
+        <div class="matrix"><span>gcc</span><span>clang</span><span>msvc</span><span>gcc ASan+UBSan</span><span>clang ASan+UBSan</span><span>docker e2e</span></div>
+        <div style="margin-top:8px">-Werror on gcc and clang · sanitizers halt on the first error · CodeQL on a weekly schedule and on PRs</div>
+      </div>
+      <div class="card"><h5>Non-functional checks</h5>
+        <code class="mono">codescope_bench</code>: 20 queries × 100 runs, p50 / p95, index size, RSS · <code class="mono">grep_compare.sh</code> baseline</div>
+      <div class="card"><h5>Release 0.1.0 result</h5>
+        <span class="ok">Pass</span>: 100 passed, 1 skipped by design (symlink test needs symlink rights on Windows; runs on Linux CI), 0 failed · system cases 17 / 17 · web UI cases 15 / 15</div>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

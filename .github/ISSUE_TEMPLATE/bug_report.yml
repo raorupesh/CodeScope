@@ -1,0 +1,66 @@
+name: Bug report
+description: Something in CodeScope doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Security vulnerabilities must not be reported here**; follow SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `codescope --version`, or the commit you built from.
+      placeholder: codescope 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Linux (gcc)
+        - Linux (clang)
+        - Windows (MSVC)
+        - Docker
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Search results
+        - Go to definition
+        - Web UI
+        - REST API
+        - CLI
+        - Indexing or saved index
+        - Build or Docker
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, queries, and a minimal repository layout if relevant.
+      placeholder: |
+        1. codescope serve ./repo
+        2. Search for "..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include error messages, the server log (stderr) and `/api/stats` output if useful. Remove anything private.
+    validations:
+      required: true

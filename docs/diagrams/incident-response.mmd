@@ -1,0 +1,26 @@
+flowchart TD
+    A(["Alert or report:<br/>/health fails, slow or wrong results,<br/>403s, high memory"]) --> B{"GET /health<br/>returns 200?"}
+    B -- "no" --> C["Process down or hung:<br/>check the log on stderr,<br/>restart the service"]
+    C --> C2{"Starts and<br/>loads the index?"}
+    C2 -- "no: index rejected" --> C3["Expected and safe: corrupt or old index<br/>is rebuilt from the repository.<br/>Delete index.bin only if the rebuild loops"]
+    C2 -- "yes" --> V
+    B -- "yes" --> D{"GET /api/stats:<br/>what looks wrong?"}
+    D -- "reindexing stuck true" --> E["Large repository or slow disk:<br/>compare last_index_ms; wait,<br/>then restart if it never clears"]
+    D -- "last_error set" --> F["Read the server log for<br/>the full error (clients only<br/>see that one occurred)"]
+    D -- "docs too low / results missing" --> G["Check skipped counters:<br/>ignored, too_large, binary.<br/>Adjust --ignore / --max-file-bytes,<br/>then POST /api/reindex"]
+    D -- "403 for real users" --> H["Host not allowed:<br/>add the name with --allow-host<br/>(never '*' on a network)"]
+    D -- "RSS too high" --> K["Contents are held in RAM (ADR-0005):<br/>prune directories, cap file size,<br/>or give the host more memory"]
+    E --> V
+    F --> V
+    G --> V
+    H --> V
+    K --> V
+    C3 --> V
+    V(["Verify: /health 200, a known query<br/>returns hits; record the incident"])
+
+    classDef key fill:#2a0a24,stroke:#2a0a24,color:#fbe9d7
+    classDef good fill:#e9f6ec,stroke:#1a7f37,color:#0f3d1d
+    classDef bad fill:#fdecea,stroke:#c2412e,color:#5c1a10
+    class B,D key
+    class V good
+    class A bad
