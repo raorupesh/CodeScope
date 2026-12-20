@@ -117,7 +117,7 @@ How the history on `main` looks in practice:
 | Static analysis | CodeQL (on PRs, on `main`, weekly) | Security and correctness patterns |
 | Dependency monitoring | Dependabot (monthly) | Outdated or vulnerable actions and base images |
 
-**Enforcement today:** these checks run on every pull request, and every merged change so far went through a pull request with green checks. Branch protection on `main` is not yet enabled, so the rule is kept by the maintainer rather than enforced by GitHub; enabling it is tracked as [RK-06](../planning/risk-register.md).
+**Enforcement:** branch protection on `main` (since 2026-12-20) requires a pull request and the `changes`, `gcc`, `clang`, `gcc-asan-ubsan`, `clang-asan-ubsan`, `msvc` and `docker` checks to pass before merging. It applies to administrators too, and it blocks force-pushes and branch deletion. Approving reviews are not required while there is one maintainer, because GitHub doesn't let authors approve their own pull requests. CodeQL runs on every pull request but is not a required check.
 
 ## 9. Roles in the lifecycle
 

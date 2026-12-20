@@ -25,7 +25,7 @@ Security threats to the running product are analysed in detail in the [threat mo
 
 | Impact ↓ / Likelihood → | 1 Low | 2 Medium | 3 High |
 |---|---|---|---|
-| **3 High** | RK-04 | RK-01, RK-06 | |
+| **3 High** | RK-04 | RK-01 | |
 | **2 Medium** | RK-09 | RK-02, RK-05, RK-07, RK-10 | |
 | **1 Low** | RK-11 | RK-08 | RK-03 |
 
@@ -38,7 +38,6 @@ Security threats to the running product are analysed in detail in the [threat mo
 | RK-03 | Technical | The definition finder is a heuristic ([ADR-0008](../design/adr/0008-heuristic-cpp-definition-extractor.md)) → unusual C++ is missed or mislabelled | 3 | 1 | **3 Medium** | Accept | Presented as a heuristic in the UI and docs; tests cover look-alikes it must ignore | Repeated reports on the same construct | Maintainer | Open, accepted |
 | RK-04 | Supply chain | A dependency or CI action is compromised → malicious code in builds | 1 | 3 | **3 Medium** | Mitigate | SHA-256-pinned downloads in CMake; actions pinned to commit SHAs; Dependabot monthly; CodeQL on PRs and weekly | Dependabot or GitHub advisory on a dependency | Maintainer | Open, mitigated |
 | RK-05 | Organizational | Single maintainer → work stops if they are unavailable | 2 | 2 | **4 Medium** | Mitigate | Full lifecycle documentation, ADRs, 101 tests, CI, [CONTRIBUTING.md](../../CONTRIBUTING.md) | Maintainer unavailable for over 30 days | Maintainer | Open |
-| RK-06 | Process | `main` has no branch protection → a change can be merged or pushed without green CI | 2 | 3 | **6 High** | Mitigate | Today: maintainer rule that every change goes through a PR with green checks (all 6 merged PRs did). Action: enable branch protection requiring the CI checks, see [project plan §7](project-plan.md#7-roadmap-after-010) | Any direct push to `main`; before accepting outside contributors | Maintainer | **Open, action pending** |
 | RK-07 | Quality | The web UI has no automated tests → a UI regression ships unnoticed | 2 | 2 | **4 Medium** | Mitigate | 15 scripted UI cases executed for 0.1.0 ([test report §3.3](../testing/test-report-0.1.0.md#33-web-ui-tests)); a browser test suite in CI is a 0.2.0 roadmap item | A UI bug found after release | Maintainer | Open |
 | RK-08 | Quality | Performance figures come from one Windows laptop with a hard disk → results do not hold on other machines | 2 | 1 | **2 Low** | Mitigate | Benchmark harness and query set committed so anyone can reproduce; Linux and large-repository runs on the roadmap | Users report latency above OBJ-1 | Maintainer | Open |
 | RK-09 | Platform | The Docker base image reaches end of support → unpatched OS packages in the image | 1 | 2 | **2 Low** | Mitigate | Ubuntu 24.04 LTS; Dependabot restricted to LTS releases (PR #6); move to 26.04 deliberately (PR #7 deferred) | Ubuntu 24.04 standard support nearing its end | Maintainer | Open |
@@ -52,9 +51,11 @@ Security threats to the running product are analysed in detail in the [threat mo
 | RK-C1 | Interim Ubuntu releases enter the Docker image through automated updates | Dependabot opened PR #4 (Ubuntu 25.10, nine months of support) | Realized, contained: PR #4 closed; PR #6 added an LTS-only rule. Closed 2026-11-15. |
 | RK-C2 | Platform-specific bugs escape single-platform testing | Non-ASCII file names crashed the indexer on Windows | Realized, contained before release: found and fixed in PR #3; covered by `FilesystemSource.HandlesNonAsciiFileNames` and the MSVC CI job. Closed 2026-11-14. |
 | RK-C3 | Full CI runs on documentation-only changes waste time and block docs work | Every PR ran six build jobs | Closed by PR #2: a `changes` job skips the build steps while checks still report success. |
+| RK-06 | `main` had no branch protection, so a change could be merged or pushed without green CI (exposure 6, High) | Not realized: all six merged PRs went through green CI by convention | Closed 2026-12-20: branch protection enabled on `main`. It requires a pull request and the `changes`, `gcc`, `clang`, `gcc-asan-ubsan`, `clang-asan-ubsan`, `msvc` and `docker` checks, applies to administrators, and blocks force-pushes and deletion. |
 
 ## 5. Review log
 
 | Date | Reviewer | Changes |
 |---|---|---|
 | 2026-12-20 | R. Rao | First baseline: BRD risks R-01 to R-05 carried over as RK-01 to RK-05; RK-06 to RK-11 added; three closed risks recorded. |
+| 2026-12-20 | R. Rao | RK-06 closed: branch protection enabled on `main`. |

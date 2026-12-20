@@ -69,7 +69,7 @@ flowchart LR
 |---|---|---|
 | [Project charter](planning/project-charter.md) | CS-PC-001 | Vision, objectives, scope, deliverables, milestones, roles, top risks, success criteria |
 | [Project plan](planning/project-plan.md) | CS-PP-001 | Lifecycle model, WBS, actual schedule, milestone entry/exit criteria, RACI, communication plan, roadmap |
-| [Risk register](planning/risk-register.md) | CS-RR-001 | 11 open risks with heat map, responses and triggers; closed and realized risks |
+| [Risk register](planning/risk-register.md) | CS-RR-001 | 10 open risks with heat map, responses and triggers; closed and realized risks |
 | [Retrospective 0.1.0](planning/retrospective-0.1.0.md) | CS-RETRO-010 | What went well, what didn't, lessons, actions for 0.2.0 |
 
 ### 1. Requirements

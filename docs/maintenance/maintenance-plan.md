@@ -87,4 +87,3 @@ Known debt, tracked so it is paid deliberately:
 | Single-threaded indexing | Simplicity first; no measured need yet | Parallel tokenize, then merge in id order (roadmap #5) |
 | Contents in memory | Fastest verification, simplest design ([ADR-0005](../design/adr/0005-keep-file-contents-in-memory.md)) | Memory-mapped contents (roadmap #9) |
 | Namespace-unaware definitions | The heuristic is line-based ([ADR-0008](../design/adr/0008-heuristic-cpp-definition-extractor.md)) | Track namespace blocks if users need `a::b` precision |
-| No branch protection on `main` | Single maintainer, all changes went through PRs | Enable before accepting outside contributions ([RK-06](../planning/risk-register.md)) |

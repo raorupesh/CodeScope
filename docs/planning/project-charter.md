@@ -109,12 +109,12 @@ The full RACI matrix is in the [project plan](project-plan.md#5-raci-matrix).
 
 ## 10. Top risks
 
-The five risks with the highest exposure, from the [risk register](risk-register.md):
+The five open risks with the highest exposure, from the [risk register](risk-register.md):
 
 | ID | Risk | Exposure | Response |
 |---|---|---|---|
 | RK-01 | Server exposed on a network without authentication leaks source code | High | Loopback default, Host allow-list, deployment guide |
-| RK-06 | Changes merged without CI because `main` has no branch protection | Medium | Maintainer rule today; enabling branch protection is an open action |
+| RK-07 | The web UI has no automated tests in CI, so a UI regression could ship | Medium | 15 scripted UI cases each release; browser tests in CI on the roadmap |
 | RK-02 | Memory use outgrows the host on very large repositories | Medium | Documented limit, 1 MiB per-file cap, roadmap item |
 | RK-04 | Supply-chain compromise of a dependency | Medium | SHA-256 pins, SHA-pinned actions, Dependabot, CodeQL |
 | RK-05 | Single-maintainer bus factor | Medium | Documentation, ADRs, tests and CI make hand-over possible |

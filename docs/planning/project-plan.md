@@ -108,7 +108,7 @@ Candidate scope for the next iterations. Items are ordered by priority but **not
 
 | Priority | Item | Source | Target |
 |---|---|---|---|
-| 1 | Enable branch protection on `main` requiring the CI checks | [RK-06](risk-register.md) | Process, before 0.2.0 |
+| 1 | Enable branch protection on `main` requiring the CI checks | [RK-06](risk-register.md) | **Done 2026-12-20** |
 | 2 | Tag `v0.1.0` and publish the GitHub Release | [Release process](../release/release-process.md) | Process, now |
 | 3 | Browser test suite for the web UI (automating TC-UI-01 to 15) | [RTM gaps](../requirements/traceability-matrix.md#4-coverage-summary) | 0.2.0 |
 | 4 | CLI test that asserts exit codes 0, 1 and 2 | RTM gaps | 0.2.0 |
