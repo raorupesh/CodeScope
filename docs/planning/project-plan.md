@@ -38,7 +38,7 @@ Why iterative rather than waterfall: the main performance risks (index size, que
 | 4.5 | Go to definition | `symbols.cpp`, `/api/definition`, `codescope def` | Done (PR #3) |
 | 4.6 | Security hardening | Host and Origin checks, headers, containment | Done (PR #3) |
 | 5 | Verification | 101 tests, CI matrix, Docker end-to-end, benchmarks, [test plan](../testing/test-plan.md), [test report](../testing/test-report-0.1.0.md) | Done |
-| 6 | Release and deployment | [CHANGELOG](../../CHANGELOG.md), [release process](../release/release-process.md), [release notes](../release/release-notes-0.1.0.md), [deployment guide](../operations/deployment-guide.md), Dockerfile | Done; `v0.1.0` tag pending |
+| 6 | Release and deployment | [CHANGELOG](../../CHANGELOG.md), [release process](../release/release-process.md), [release notes](../release/release-notes-0.1.0.md), [deployment guide](../operations/deployment-guide.md), Dockerfile | Done; `v0.1.0` tagged and released 2026-12-20 |
 | 7 | Operations and maintenance | [Runbook](../operations/runbook.md), [maintenance plan](../maintenance/maintenance-plan.md), [SECURITY.md](../../SECURITY.md), Dependabot, CodeQL | Done |
 
 ## 3. Schedule
@@ -109,7 +109,7 @@ Candidate scope for the next iterations. Items are ordered by priority but **not
 | Priority | Item | Source | Target |
 |---|---|---|---|
 | 1 | Enable branch protection on `main` requiring the CI checks | [RK-06](risk-register.md) | **Done 2026-12-20** |
-| 2 | Tag `v0.1.0` and publish the GitHub Release | [Release process](../release/release-process.md) | Process, now |
+| 2 | Tag `v0.1.0` and publish the GitHub Release | [Release process](../release/release-process.md) | **Done 2026-12-20** |
 | 3 | Browser test suite for the web UI (automating TC-UI-01 to 15) | [RTM gaps](../requirements/traceability-matrix.md#4-coverage-summary) | 0.2.0 |
 | 4 | CLI test that asserts exit codes 0, 1 and 2 | RTM gaps | 0.2.0 |
 | 5 | Parallel indexing with a measured speedup | README roadmap | 0.2.0 |

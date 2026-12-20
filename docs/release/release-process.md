@@ -125,4 +125,4 @@ A release can't be "un-tagged" once users have it. To roll back:
 
 | Version | Date | Tag | Notes |
 |---|---|---|---|
-| 0.1.0 | Code complete 2026-11-15 (PR #5); documentation baseline 2026-12-20 | `v0.1.0`: **pending**. No tag or GitHub Release exists yet; step 7 of §3 is the remaining action. | [Release notes](release-notes-0.1.0.md) · [Test report](../testing/test-report-0.1.0.md) |
+| 0.1.0 | Code complete 2026-11-15 (PR #5); documentation baseline 2026-12-20 | [`v0.1.0`](https://github.com/raorupesh/CodeScope/releases/tag/v0.1.0), annotated tag on the merge commit of PR #9, released 2026-12-20. The Docker check (§5) is covered by the CI `docker` job on `61fac3f`, which has the same code. | [Release notes](release-notes-0.1.0.md) · [Test report](../testing/test-report-0.1.0.md) |

@@ -4,16 +4,14 @@ All notable changes to CodeScope are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-20
+
+The first tagged release. The code was complete on 2026-11-15 (PR #5); the release adds the full lifecycle documentation and was tagged on 2026-12-20.
+
 ### Added
 - Lifecycle documentation: project charter, project plan, risk register and retrospective (`docs/planning/`); SDLC process (`docs/process/`); test plan, test cases and the 0.1.0 test report (`docs/testing/`); release process and 0.1.0 release notes (`docs/release/`); deployment guide and runbook (`docs/operations/`); maintenance plan (`docs/maintenance/`).
 - Rendered diagrams and UI screenshots in `docs/images/`, generated from sources in `docs/diagrams/` by `tools/render_docs_images.mjs`.
 - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue forms, a pull request template and `CODEOWNERS`.
-
-## [0.1.0] - 2026-11-15
-
-The first version. The code was complete on 2026-11-15; the `v0.1.0` tag is still to be created (see the release process).
-
-### Added
 - Trigram inverted index with literal substring search: case-sensitive or not, filtered by extension and path prefix, with context lines and highlight ranges (#1).
 - Query execution: posting lists intersected shortest first, candidates verified with Boyer–Moore–Horspool; queries under 3 bytes scan every file and say so (#1).
 - REST API: `/api/search`, `/api/file`, `/api/stats`, `/api/reindex`, `/health` (#1); `/api/definition` (#3).
@@ -45,5 +43,5 @@ The first version. The code was complete on 2026-11-15; the `v0.1.0` tag is stil
 - `actions/checkout` 4.4.0 → 7.0.1 (#5).
 - Dependabot limited to Ubuntu LTS releases for the Docker base image (#6).
 
-[Unreleased]: https://github.com/raorupesh/CodeScope/compare/3b0ddf5...HEAD
-[0.1.0]: https://github.com/raorupesh/CodeScope/commits/61fac3f
+[Unreleased]: https://github.com/raorupesh/CodeScope/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/raorupesh/CodeScope/releases/tag/v0.1.0
